@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Keuangan Kita</title>
   <link rel="icon" href="https://static.vecteezy.com/system/resources/thumbnails/023/251/413/small/growth-revenue-icons-png.png" />
   <style>
@@ -11,15 +11,13 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background-color: #0f172a;
-      font-family: system-ui, -apple-system, sans-serif;
-      overflow: hidden;
+      background-color: #eee;
+      overflow: hidden; /* Mencegah scroll ganda */
     }
 
     .iframe-container {
-      position: relative;
       width: 100%;
-      height: 100dvh;
+      height: 100dvh; /* Menggunakan dvh agar pas di mobile browser */
       overflow: hidden;
     }
 
@@ -29,39 +27,6 @@
       height: 100%;
       border: none;
     }
-
-    /* Banner fallback jika browser memblokir third-party cookie / iframe */
-    .fallback-bar {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(8px);
-      color: #f8fafc;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-      z-index: 9999;
-    }
-
-    .fallback-bar a {
-      background: #3b82f6;
-      color: #fff;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-
-    .fallback-bar a:hover {
-      background: #2563eb;
-    }
   </style>
 </head>
 <body>
@@ -69,28 +34,12 @@
     <iframe
       id="app"
       src="https://script.google.com/macros/s/AKfycbyt9zS0BkANPBd5Fvu8qxcMFTMmMDX2kevQ_evlwLr57WeFm9bDey82_z5gVXXLVVP-/exec"
-      allowfullscreen
-      allow="fullscreen; camera; microphone; display-capture; geolocation">
+      scrolling="yes"
+      allowfullscreen="true"
+      webkitallowfullscreen="true"
+      mozallowfullscreen="true"
+      allow="fullscreen; camera; microphone; display-capture; geolocation;">
     </iframe>
   </div>
-
-  <!-- Tombol bantuan jika layar putih / refused to connect karena sesi login Google -->
-  <div class="fallback-bar" id="fallbackBar">
-    <span>Halaman tidak muncul?</span>
-    <a href="https://script.google.com/macros/s/AKfycbyt9zS0BkANPBd5Fvu8qxcMFTMmMDX2kevQ_evlwLr57WeFm9bDey82_z5gVXXLVVP-/exec" target="_top">
-      Buka Layar Penuh
-    </a>
-  </div>
-
-  <script>
-    // Sembunyikan tombol bantuan otomatis setelah 6 detik jika iframe berhasil dimuat
-    const iframe = document.getElementById('app');
-    const fallbackBar = document.getElementById('fallbackBar');
-    iframe.addEventListener('load', () => {
-      setTimeout(() => {
-        fallbackBar.style.opacity = '0.4';
-      }, 4000);
-    });
-  </script>
 </body>
 </html>
